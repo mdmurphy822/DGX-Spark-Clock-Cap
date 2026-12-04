@@ -1,0 +1,7 @@
+.hepharion/
+regression/
+regressions/
+lanes/
+PROJECT.toml
+CLAUDE.md
+AGENTS.md

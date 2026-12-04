@@ -1,0 +1,13 @@
+[Unit]
+Description=Cap the GPU graphics clock range (nvidia-smi --lock-gpu-clocks)
+After=nvidia-persistenced.service
+
+[Service]
+Type=oneshot
+EnvironmentFile=/etc/default/gpu-clock-cap
+ExecStart=/bin/sh -c 'exec /usr/bin/nvidia-smi -lgc "$MIN_MHZ,$MAX_MHZ"'
+ExecStop=/usr/bin/nvidia-smi -rgc
+RemainAfterExit=yes
+
+[Install]
+WantedBy=multi-user.target
